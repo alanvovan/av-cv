@@ -1,0 +1,25 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "prompt": "hire page for an iOS developer, keep the spider, one shader camera",
+  "theme": "brand",
+  "shape": "letter",
+  "axes": "gallery/Instrument Serif/ink",
+  "hero": "Poster",
+  "nav": "edge-aligned",
+  "footer": "colophon",
+  "imagery": "none",
+  "entry": "name, role, spider, contact",
+  "fingerprint": "paper-hologram-spider",
+  "sections": [
+   "hero",
+   "skills",
+   "contact"
+  ],
+  "signature": "paper hologram, spider kept",
+  "photos": [],
+  "date": "2026-10-27"
+ }
+]

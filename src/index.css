@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gallery: #f4f2ee;
+  --color-ink: #161513;
+  --color-paper: #f7f6f3;
+  --color-surface: #ebe8e2;
+  --color-muted: #6e6a64;
+  --color-accent: #161513;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #f4f2ee;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: #f4f2ee;
+}
+
+::selection {
+  background: #161513;
+  color: #f4f2ee;
+}
+
+.field-hero {
+  background-color: #f4f2ee;
+}
+
+.field-contact {
+  background-color: #070708;
+}
+
+.locale-pill {
+  transition:
+    transform 280ms ease,
+    width 280ms ease,
+    height 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .underline-draw,
+  .locale-pill {
+    transition: none;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-10-27",
+  "findings": {
+    "fonts": "Instrument Serif + Space Grotesk (index.html, src/tokens.css --font-display / --font-body)",
+    "palette": "gallery #f4f2ee, ink #161513, paper #f7f6f3, surface #ebe8e2, muted #6e6a64; accent is ink",
+    "motion": "CSS transform and color only; WebGPU studio stack in src/shaders",
+    "spacing": "Hallmark scale in src/tokens.css; page measure max-w-6xl",
+    "framework": "Vite 8 + React 19 + Tailwind 4, one route"
+  },
+  "preserve": ["font stack", "palette", "spider diagram", "section order", "links and handlers"],
+  "introduce": ["shared shader camera", "brand token files", "poster hero"]
+}

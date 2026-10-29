@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "shaders": {
+    "4744911": {
+      "title": "Light Leaks 4",
+      "component": "LightLeaks4",
+      "file": "src/components/shaders/LightLeaks4.tsx",
+      "framework": "react",
+      "hash": "sha256:07adb2570a132d3c454a9e277ce4879ed336c64d0fadeaa706e24109e2046386",
+      "updatedAt": "2026-10-24T09:56:44.506506+00:00",
+      "installedAt": "2026-10-24T09:56:43.638Z",
+      "source": {
+        "kind": "preset",
+        "presetId": "69f0c855-c585-471d-9ee6-9444c2bdef40",
+        "slug": "light-leaks-4"
+      }
+    },
+    "4744912": {
+      "title": "Silk Curtain 4",
+      "component": "SilkCurtain4",
+      "file": "src/components/shaders/SilkCurtain4.tsx",
+      "framework": "react",
+      "hash": "sha256:1c8c8794f19c8f5efdbd64abc4a98505e3ad208db13e6741282a62c9ecf868c4",
+      "updatedAt": "2026-10-24T09:56:45.948121+00:00",
+      "installedAt": "2026-10-24T09:56:45.077Z",
+      "source": {
+        "kind": "preset",
+        "presetId": "b3b5edca-7c55-41e7-b839-a5fddc993a7f",
+        "slug": "silk-curtain-4"
+      }
+    },
+    "4744913": {
+      "title": "Horizon Drift",
+      "component": "HorizonDrift",
+      "file": "src/components/shaders/HorizonDrift.tsx",
+      "framework": "react",
+      "hash": "sha256:88ebaa13424eb512a3e020ca665f67897d0a4d3d8d5ea018e9826b41186fb40a",
+      "updatedAt": "2026-10-24T09:56:47.529871+00:00",
+      "installedAt": "2026-10-24T09:56:46.657Z",
+      "source": {
+        "kind": "preset",
+        "presetId": "53bb6174-c98b-4c25-93b0-2e36ca3ca70e",
+        "slug": "horizon-drift-1"
+      }
+    },
+    "4744946": {
+      "title": "Dark and Stormy",
+      "component": "DarkAndStormy",
+      "file": "src/components/shaders/DarkAndStormy.tsx",
+      "framework": "react",
+      "hash": "sha256:ecf906426b3ab91fa754218f5f60f8006e8ceb66de6563f35f9554d6491d3dbb",
+      "updatedAt": "2026-10-24T14:53:59.95439+00:00",
+      "installedAt": "2026-10-24T14:53:59.584Z",
+      "source": {
+        "kind": "preset",
+        "presetId": "4b34818b-7708-4384-bea3-e1316a73e1b5",
+        "slug": "dark-and-stormy-1"
+      }
+    }
+  }
+}
