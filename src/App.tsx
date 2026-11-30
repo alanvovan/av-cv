@@ -1,39 +1,44 @@
 import { useEffect, type ReactNode } from "react";
+import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Experience } from "./components/Experience";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { Nav } from "./components/Nav";
+import { Projects } from "./components/Projects";
 import { Skills } from "./components/Skills";
 import { LocaleProvider, useLocale } from "./i18n/LocaleProvider";
 
-function LegacySectionRedirect() {
+function InitialSectionScroll() {
   useEffect(() => {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
-    if (path !== "/skills" && path !== "/contact") return;
-    const id = path.slice(1);
-    window.history.replaceState(null, "", `/#${id}`);
-    requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView();
-    });
+    if (path === "/skills" || path === "/contact") {
+      window.history.replaceState(null, "", `/#${path.slice(1)}`);
+    }
+
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (!section) return;
+
+    const frame = requestAnimationFrame(() => section.scrollIntoView({ behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return null;
 }
 
 function Frame({ children }: { children: ReactNode }) {
-  const { t } = useLocale();
+  const { locale } = useLocale();
 
   return (
-    <div className="bg-gallery font-sans text-ink antialiased">
+    <div className="cv-page">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        className="action action-primary skip-link"
       >
-        {t.nav.skills}
+        {locale === "ru" ? "К содержанию" : "Skip to content"}
       </a>
       <Nav />
-      <main id="content">{children}</main>
+      <main id="content" tabIndex={-1}>{children}</main>
       <Footer />
     </div>
   );
@@ -42,10 +47,12 @@ function Frame({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <LocaleProvider>
-      <LegacySectionRedirect />
+      <InitialSectionScroll />
       <Frame>
         <Hero />
+        <About />
         <Experience />
+        <Projects />
         <Skills />
         <Contact />
       </Frame>

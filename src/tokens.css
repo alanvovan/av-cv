@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+  --color-paper: #080808;
+  --color-surface: #111111;
+  --color-surface-raised: #1a1a1a;
+  --color-ink: #f2f2f2;
+  --color-muted: #adadad;
+  --color-rule: #303030;
+  --color-focus: #dedede;
+  --color-accent: #f2f2f2;
+  --color-accent-ink: #080808;
+  --color-accent-hover: #d6d6d6;
+  --color-nav: rgb(8 8 8 / 92%);
+  --font-body: "Geist", system-ui, sans-serif;
+  --font-meta: "Geist Mono", ui-monospace, monospace;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-width: 76rem;
+  --gap-columns: clamp(1.5rem, 4vw, 3rem);
+  --section-gap: clamp(4.5rem, 9vw, 9rem);
+  --radius-panel: 0.625rem;
+  --radius-pill: 99rem;
+  --time-short: 150ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

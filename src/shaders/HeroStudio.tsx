@@ -1,68 +1,89 @@
-import { useEffect, useState } from "react";
-import { ChromaticAberration, Hologram, Shader, StudioBackground } from "shaders/react";
-import { palette } from "./palette";
+import { DotGrid, LinearGradient, LiquidMetal, Prism, Shader, SolidColor, Surface3D } from "shaders/react";
 
-function useNarrow() {
-  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+const colors = {
+  ground: "#080808",
+  light: "#ffffff",
+  dark: "#000000",
+  metal: "#1f1f1f",
+};
 
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const onChange = () => setNarrow(media.matches);
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
-
-  return narrow;
-}
+const horizon = "conference-horizon";
+const metalShape = JSON.stringify({
+  type: "metaballs3D",
+  ballRadius: 0.1,
+  spread: 0.29,
+  blend: 0.325,
+  speed: 1,
+  rotX: 0,
+  rotY: 0,
+  rotZ: 0,
+});
 
 export default function HeroStudio({ onUnavailable }: { onUnavailable?: () => void }) {
-  const narrow = useNarrow();
-
   return (
-    <Shader
-      className="absolute inset-0 h-full w-full"
-      toneMapping="aces"
-      onUnavailable={onUnavailable}
-    >
-      <StudioBackground
-        color={palette.gallery}
-        keyColor={palette.paper}
-        fillColor={palette.gallery}
-        backColor={palette.surface}
-        keyIntensity={0}
-        keySoftness={92}
-        fillIntensity={0}
-        fillSoftness={95}
-        fillAngle={80}
-        backIntensity={0}
-        backSoftness={90}
-        brightness={100}
-        vignette={0}
-        center={{ x: 0.5, y: 0.5 }}
-        lightTarget={0}
-        wallCurvature={0}
-        ambientIntensity={0}
-        ambientSpeed={0}
+    <Shader className="absolute inset-0 h-full w-full" toneMapping="aces" onUnavailable={onUnavailable}>
+      <SolidColor color={colors.ground} />
+      <Surface3D
+        amplitude={0.31}
+        cursorIntensity={0.83}
+        edgePinning={0.4}
+        farCutoff={0.12}
+        frequency={1.8}
+        height={0.31}
+        highlights={6}
+        lighting={29}
+        lightX={-0.8}
+        lightY={-0.95}
+        octaves={1}
+        tilt={73}
+        zoom={1.1}
+      >
+        <DotGrid
+          density={57}
+          dotSize={{
+            type: "map",
+            source: horizon,
+            channel: "luminance",
+            inputMin: 0,
+            inputMax: 1,
+            outputMin: 0,
+            outputMax: 0.21,
+            curve: 0.2,
+          }}
+          speed={0.91}
+        />
+      </Surface3D>
+      <Prism
+        endFalloff={0.44}
+        intensity={0.24}
+        position={{ x: 1.01, y: 1.23 }}
+        saturation={0.79}
+        softness={0.001}
+        speed={0.16}
+        splitPosition={{ x: 0.99, y: 1.11 }}
+        spread={3}
+        startFalloff={0.64}
       />
-      <Hologram
-        shape={{ type: "torus3D", radius: 0.28, tube: 0.09, rotX: 58, rotY: 18, rotZ: 0 }}
-        center={{ x: narrow ? 0.86 : 0.74, y: narrow ? 0.72 : 0.48 }}
-        scale={narrow ? 0.48 : 1.15}
-        color={palette.paper}
-        brightness={2.2}
-        fill={0.38}
-        edgeGlow={1.15}
-        edgeSoftness={0.05}
-        depthLines={0.9}
-        depthScale={30}
-        scanlines={0.18}
-        scanlineScale={150}
-        distortion={0.14}
-        grain={0.22}
-        flicker={0.05}
-        speed={0.55}
+      <LinearGradient
+        id={horizon}
+        colorSpace="oklab"
+        start={{ x: 0.5, y: 1.01 }}
+        end={{ x: 0.5, y: 0.15 }}
+        stops={[
+          { color: colors.light, position: 0 },
+          { color: colors.dark, position: 1 },
+        ]}
+        visible={false}
       />
-      <ChromaticAberration strength={0.18} angle={12} redOffset={0.003} greenOffset={0} blueOffset={0.004} />
+      <LiquidMetal
+        center={{ x: 0.5, y: 0.45 }}
+        lightColor={colors.metal}
+        ripple={5.31}
+        scale={1.17}
+        shape={metalShape}
+        shapeType="metaballs3D"
+        turbulence={0.37}
+      />
     </Shader>
   );
 }

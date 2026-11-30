@@ -4,30 +4,25 @@ export function Experience() {
   const { t } = useLocale();
 
   return (
-    <section id="experience" className="scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-3xl">
-        <h2 className="font-serif text-5xl text-ink md:text-6xl">{t.experience.title}</h2>
-        <ol className="mt-12">
+    <section id="experience" className="cv-section" aria-labelledby="experience-title">
+      <div className="shell section-split">
+        <h2 id="experience-title" className="section-heading">{t.experience.title}</h2>
+        <ol className="experience-list">
           {t.experience.jobs.map((job) => (
-            <li key={job.company} className="mt-12 first:mt-0">
-              <p className="text-sm text-muted">
-                {job.dates}
-                {job.place ? ` · ${job.place}` : ""}
-              </p>
-              <h3 className="mt-2 font-serif text-3xl text-ink md:text-4xl">
-                {job.href ? (
-                  <a
-                    href={job.href}
-                    className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-                  >
-                    {job.company}
-                  </a>
-                ) : (
-                  job.company
-                )}
-              </h3>
-              <p className="mt-2 text-ink">{job.role}</p>
-              <p className="mt-4 max-w-2xl text-lg text-ink/80">{job.summary}</p>
+            <li key={job.company} className="experience-row">
+              <div className="experience-meta">
+                <p>{job.dates}</p>
+                {job.place && <p>{job.place}</p>}
+              </div>
+              <div>
+                <h3 className="entry-heading">
+                  {job.href ? <a href={job.href} className="text-link">{job.company}</a> : job.company}
+                </h3>
+                <p className="experience-role">{job.role}</p>
+                {job.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="entry-summary">{paragraph}</p>
+                ))}
+              </div>
             </li>
           ))}
         </ol>

@@ -1,12 +1,12 @@
 {
-  "scanned": "2026-10-27",
+  "scanned": "2026-11-26",
   "findings": {
-    "fonts": "Instrument Serif + Space Grotesk (index.html, src/tokens.css --font-display / --font-body)",
-    "palette": "gallery #f4f2ee, ink #161513, paper #f7f6f3, surface #ebe8e2, muted #6e6a64; accent is ink",
-    "motion": "CSS transform and color only; WebGPU studio stack in src/shaders",
-    "spacing": "Hallmark scale in src/tokens.css; page measure max-w-6xl",
-    "framework": "Vite 8 + React 19 + Tailwind 4, one route"
+    "framework": "Vite and React, single-page CV (package.json, src/App.tsx)",
+    "content": "Russian and English CV with experience, projects, skills and contact (src/content/cv.ts)",
+    "previousLook": "Gallery-white palette, Instrument Serif and Space Grotesk (index.html, src/index.css before redesign)",
+    "previousMotion": "WebGPU studio and contact effects (src/shaders/ShaderField.tsx before redesign)",
+    "reference": "Conference Hero, using the published Shaders section composition"
   },
-  "preserve": ["font stack", "palette", "spider diagram", "section order", "links and handlers"],
-  "introduce": ["shared shader camera", "brand token files", "poster hero"]
+  "preserve": ["CV facts", "both languages", "section anchors", "contact and project destinations"],
+  "introduce": ["Geist", "near-black palette", "WebGPU terrain with static fallback", "DOSE screenshots", "project index"]
 }
