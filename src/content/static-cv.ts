@@ -32,7 +32,7 @@ export function staticCv() {
     </li>`).join("");
 
   const projectItems = projects.items.map((project) => `
-    <li>
+    <li class="project-panel">
       <a href="${escape(project.href)}" class="project-link">
         <div class="project-copy">
           <h3 class="entry-heading">${escape(project.name)}</h3>
@@ -40,6 +40,10 @@ export function staticCv() {
           <span class="project-source">${escape(project.linkLabel)}</span>
         </div>
       </a>
+      <details class="project-skills">
+        <summary>Функции и технологии</summary>
+        <ul>${project.details.map(({ title, summary }) => `<li><h4 class="skill-heading">${escape(title)}</h4><p class="entry-summary">${escape(summary)}</p></li>`).join("")}</ul>
+      </details>
     </li>`).join("");
 
   const skillItems = skills.items.map((skill) => `

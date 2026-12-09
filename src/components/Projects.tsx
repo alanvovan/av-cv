@@ -31,6 +31,7 @@ function ProjectCard({
   reducedMotion: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
+  const { locale } = useLocale();
   const cover = media[`../assets/projects/${project.id}/cover.webp`]
     ?? media[`../assets/projects/${project.id}/cover.png`];
   const detail = media[`../assets/projects/${project.id}/detail.webp`];
@@ -38,7 +39,7 @@ function ProjectCard({
   const id = `project-${project.id}`;
 
   return (
-    <li className={project.id === "dose" ? "project-featured" : undefined}>
+    <li className={project.id === "dose" ? "project-panel project-featured" : "project-panel"}>
       <a
         href={project.href}
         target="_blank"
@@ -67,6 +68,17 @@ function ProjectCard({
           <span id={`${id}-link`} className="project-source">{project.linkLabel}</span>
         </div>
       </a>
+      <details className="project-skills">
+        <summary>{locale === "ru" ? "Функции и технологии" : "Features and technologies"}</summary>
+        <ul>
+          {project.details.map(({ title, summary }) => (
+            <li key={title}>
+              <h4 className="skill-heading">{title}</h4>
+              <p className="entry-summary">{summary}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </li>
   );
 }
