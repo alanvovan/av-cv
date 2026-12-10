@@ -97,9 +97,9 @@ export const cv: Record<Locale, CvContent> = {
       contact: "Контакт",
     },
     about: {
-      lead: "В разработке меня больше всего увлекают задачи, которые я раньше не решал.",
+      lead: "Разрабатываю приложения на Swift со SwiftUI и UIKit.",
       paragraphs: [
-        "Продолжаю учиться на собственных проектах. Когда не знаю, как реализовать функцию, углубляюсь в тему и проверяю идеи в коде. Меня мотивирует момент, когда решение наконец начинает работать.",
+        "Выпустил DOSE в App Store после тестирования в работающем баре. В других проектах реализовал новостную ленту с REST API и кинотеку с локальным хранением и рекомендациями.",
       ],
     },
     experience: {
@@ -111,16 +111,9 @@ export const cv: Record<Locale, CvContent> = {
           role: "iOS-разработчик",
           dates: "Ноябрь 2025 — сейчас",
           paragraphs: [
-            "Создал DOSE для себя, когда работал барменом. Приложение помогает пересчитывать рецепты под нужный объём, рассчитывать себестоимость, вести учёт заготовок и списывать сырьё. Для команд добавил учёт закупок, внутренние новости и права доступа.",
-            "Опубликовал DOSE в App Store и сам искал первых пользователей. Сейчас о приложении узнают по рекомендациям. Им пользуются 12 заведений в Москве, Санкт-Петербурге и Волгограде.",
-          ],
-        },
-        {
-          company: "RUSHEV",
-          role: "iOS-разработчик",
-          dates: "Сентябрь 2025 – Декабрь 2025",
-          paragraphs: [
-            "Разрабатывал iOS-приложение маркетплейса бижутерии. Реализовал каталог, корзину, оформление заказов и новостную ленту. Интегрировал API СДЭК для отслеживания доставки. К декабрю 2025 года добавил новогодний адвент-календарь.",
+            "Начал с калькулятора, который пересчитывал рецепт под нужный объём. Развил его в приложение для баров: вложенные техкарты, расчёт себестоимости, учёт остатков и общий список закупок. Собрал интерфейс на SwiftUI, подключил Firebase Auth и Firestore, реализовал приглашения сотрудников и отдельные разрешения на действия.",
+            "Внедрил DOSE в баре, тестировал её вместе с коллегами на сменах и исправил найденные ошибки. На сменах выяснилось, что бармены часто забирали заготовки, не отмечая остаток, даже когда для этого требовалось два нажатия. Так я увидел, где реальная работа расходилась со сценарием в приложении.",
+            "Приложение прошло проверку Apple с первой подачи и вышло в App Store. Представил DOSE на Bar Hub и сам нашёл первых пользователей. Приложение использовали заведения Москвы, Санкт-Петербурга и Волгограда.",
           ],
         },
       ],
@@ -144,7 +137,7 @@ export const cv: Record<Locale, CvContent> = {
           ...projectDetails.autodoc,
           summary: "Тестовое задание: новостная лента на UIKit для iPhone и iPad с данными из REST API Autodoc.",
           details: [
-            {"title":"Лента и сеть","summary":"Подключил URLSession и декодирование JSON, проверку HTTP-ответов, постраничную загрузку, обновление жестом и фильтры. Добавил дозагрузку при редкой выдаче, исключение дублей, отмену устаревших запросов и повтор при ошибке."},
+            {"title":"Лента и сеть","summary":"Подключил URLSession и декодирование JSON, проверку HTTP-ответов, постраничную загрузку, обновление жестом и фильтры. Добавил дозагрузку при редкой выдаче, исключение дублей, отмену устаревших запросов и повтор при ошибке. При обновлении ленты запоздалый ответ не перезаписывает новые данные."},
             {"title":"Статьи и изображения","summary":"Заголовок и обложка в UIKit, текст статьи в WKWebView. Добавил кэширование изображений и отдельный просмотр с увеличением для обложек и картинок внутри статьи."},
             {"title":"Вёрстка и адаптация","summary":"Auto Layout, UICollectionView, Diffable Data Source и Compositional Layout. Двухпанельный режим на iPad и отдельная логика раскладки для сгиба iPhone Duo."},
             {"title":"Metal и доступность","summary":"Когда начал изучать шейдеры, сделал анимацию логотипа Autodoc для заставки. Добавил поддержку Dynamic Type; при включённом «Уменьшении движения» заставка пропускается."},
@@ -158,7 +151,7 @@ export const cv: Record<Locale, CvContent> = {
             {"title":"Лента и каталог","summary":"Подключил TMDB API, поиск, дозагрузку карточек и подборки популярных, новых и высокооценённых фильмов. Внутри карточки есть описание, жанры, актёры, показатель совпадения со вкусом и трейлер."},
             {"title":"Кинотека","summary":"Списки «Посмотреть» и «Просмотренные», оценки и отзывы. Поиск и ручное добавление, фильтры по году, жанру, оценке и совпадению. Скрытые фильмы можно вернуть."},
             {"title":"Рекомендации","summary":"Разработал локальную модель: она обрабатывает историю действий, пересчитывает профиль вкуса и ранжирует фильмы. Можно настроить вкус при первом запуске или сбросить его, сохранив кинотеку."},
-            {"title":"Хранение и тесты","summary":"SwiftUI, SwiftData, перенос данных из старого формата. Тесты логики рекомендаций, сигналов вкуса и жанровых групп на Swift Testing. Бесплатный публичный выпуск в планах."},
+            {"title":"Хранение и тесты","summary":"SwiftUI, SwiftData, перенос данных из старого формата. Тесты логики рекомендаций, сигналов вкуса и жанровых групп на Swift Testing. Например, повторная оценка фильма заменяет предыдущую. Бесплатный публичный выпуск в планах."},
           ],
         },
       ],
@@ -207,9 +200,9 @@ export const cv: Record<Locale, CvContent> = {
       contact: "Contact",
     },
     about: {
-      lead: "What I enjoy most about development is taking on problems I haven’t solved before.",
+      lead: "I build iOS apps in Swift with SwiftUI and UIKit.",
       paragraphs: [
-        "I keep learning through my own projects. When I’m unsure how to build a feature, I dig into the problem and test my ideas in code. The moment the solution finally works is what motivates me.",
+        "I released DOSE on the App Store after testing it in a working bar. My other projects include a news feed backed by a REST API and a movie library with local storage and recommendations.",
       ],
     },
     experience: {
@@ -221,16 +214,9 @@ export const cv: Record<Locale, CvContent> = {
           role: "iOS developer",
           dates: "November 2025 — present",
           paragraphs: [
-            "I originally built DOSE for myself while working as a bartender. It helps bar teams scale recipes, calculate costs, track prep batches, and deduct ingredients from inventory. I also added purchasing, team news, and staff access controls.",
-            "I published DOSE on the App Store and reached out to its first users myself. People now discover it through word of mouth. Twelve venues in Moscow, Saint Petersburg, and Volgograd use the app.",
-          ],
-        },
-        {
-          company: "RUSHEV",
-          role: "iOS developer",
-          dates: "September 2025 – December 2025",
-          paragraphs: [
-            "Developed an iOS marketplace app for fashion jewelry. Built the product catalog, cart, order placement, and news feed. Integrated delivery tracking through the CDEK API. Added a New Year’s advent calendar by December 2025.",
+            "I started with a calculator that scaled recipes to a target yield. I developed it into an app for bars with nested recipe cards, cost calculations, stock tracking, and shared purchasing. I built the interface in SwiftUI, integrated Firebase Auth and Firestore, and added staff invitations and action-level permissions.",
+            "I rolled out DOSE at the bar where I worked, tested it with colleagues during shifts, and fixed the issues we found. Staff often took prep batches without logging the change in stock, even though it only took two taps. Testing during shifts showed where the app’s workflow differed from what staff actually did.",
+            "DOSE passed Apple’s App Review on the first submission and went live on the App Store. I presented it at Bar Hub and found the first users myself. Venues in Moscow, Saint Petersburg, and Volgograd have used the app.",
           ],
         },
       ],
@@ -254,7 +240,7 @@ export const cv: Record<Locale, CvContent> = {
           ...projectDetails.autodoc,
           summary: "An Autodoc take-home assignment: a UIKit news feed for iPhone and iPad powered by Autodoc’s REST API.",
           details: [
-            {"title":"Feed and networking","summary":"Integrated URLSession, JSON decoding, and HTTP status handling. Added pagination, pull-to-refresh, and filters, with extra page loading for sparse categories, duplicate removal, request cancellation, and retries."},
+            {"title":"Feed and networking","summary":"Integrated URLSession, JSON decoding, and HTTP status handling. Added pagination, pull-to-refresh, and filters, with extra page loading for sparse categories, duplicate removal, request cancellation, and retries. Refreshing the feed prevents late responses from overwriting newer data."},
             {"title":"Articles and images","summary":"Native titles and covers, with article content in WKWebView. Added image caching and a separate zoomable viewer for covers and inline images."},
             {"title":"Layout","summary":"Auto Layout, UICollectionView, Diffable Data Source, and Compositional Layout. Added a two-pane iPad layout and hinge-aware logic for iPhone Duo."},
             {"title":"Metal and accessibility","summary":"While learning shaders, I used Metal to animate the Autodoc logo at launch. Added Dynamic Type support and skipped the intro when Reduce Motion was enabled."},
@@ -268,7 +254,7 @@ export const cv: Record<Locale, CvContent> = {
             {"title":"Feed and catalog","summary":"Integrated the TMDB API, search, and incremental loading, with new, popular, and highly rated films alongside recommendations. Detail pages show descriptions, genres, cast, match scores, and trailers."},
             {"title":"Personal library","summary":"Watchlist and watched lists, ratings and reviews, manual additions, and filters by year, genre, rating, and match. Hidden films can be restored."},
             {"title":"Recommendations","summary":"Built an on-device model that uses activity history to update the taste profile and rank films. Users can set their tastes during onboarding or reset them without deleting the library."},
-            {"title":"Storage and tests","summary":"SwiftUI, SwiftData, migration from the previous storage format, and Swift Testing coverage for recommendations, taste signals, and genre groups. A free public release is planned."},
+            {"title":"Storage and tests","summary":"SwiftUI, SwiftData, migration from the previous storage format, and Swift Testing coverage for recommendations, taste signals, and genre groups. For example, rating a film again replaces the previous rating. A free public release is planned."},
           ],
         },
       ],
