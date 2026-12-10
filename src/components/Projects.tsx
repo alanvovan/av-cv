@@ -4,7 +4,10 @@ import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { useLocale } from "../i18n/LocaleProvider";
 
 const hoverQuery = "(any-hover: hover) and (any-pointer: fine)";
-const media = import.meta.glob<string>("../assets/projects/*/{cover.webp,cover.png,detail.webp,preview.gif}", {
+const media = import.meta.glob<string>([
+  "../assets/projects/*/{cover.webp,cover.png,detail.webp,preview.gif}",
+  "!../assets/projects/dose/**",
+], {
   eager: true,
   import: "default",
   query: "?url",
