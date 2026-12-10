@@ -112,7 +112,7 @@ export const cv: Record<Locale, CvContent> = {
           dates: "Ноябрь 2025 — сейчас",
           paragraphs: [
             "Начал с калькулятора, который пересчитывал рецепт под нужный объём. Развил его в приложение для баров: вложенные техкарты, расчёт себестоимости, учёт остатков и общий список закупок. Собрал интерфейс на SwiftUI, подключил Firebase Auth и Firestore, реализовал приглашения сотрудников и отдельные разрешения на действия.",
-            "Внедрил DOSE в баре, тестировал её вместе с коллегами на сменах и исправил найденные ошибки. На сменах выяснилось, что бармены часто забирали заготовки, не отмечая остаток, даже когда для этого требовалось два нажатия. Так я увидел, где реальная работа расходилась со сценарием в приложении.",
+            "Внедрил DOSE в баре, протестировал приложение с коллегами на сменах и исправил найденные ошибки.",
             "Приложение прошло проверку Apple с первой подачи и вышло в App Store. Представил DOSE на Bar Hub и сам нашёл первых пользователей. Приложение использовали заведения Москвы, Санкт-Петербурга и Волгограда.",
           ],
         },
@@ -215,7 +215,7 @@ export const cv: Record<Locale, CvContent> = {
           dates: "November 2025 — present",
           paragraphs: [
             "I started with a calculator that scaled recipes to a target yield. I developed it into an app for bars with nested recipe cards, cost calculations, stock tracking, and shared purchasing. I built the interface in SwiftUI, integrated Firebase Auth and Firestore, and added staff invitations and action-level permissions.",
-            "I rolled out DOSE at the bar where I worked, tested it with colleagues during shifts, and fixed the issues we found. Staff often took prep batches without logging the change in stock, even though it only took two taps. Testing during shifts showed where the app’s workflow differed from what staff actually did.",
+            "I rolled out DOSE at the bar where I worked, tested it with colleagues during shifts, and fixed the issues we found.",
             "DOSE passed Apple’s App Review on the first submission and went live on the App Store. I presented it at Bar Hub and found the first users myself. Venues in Moscow, Saint Petersburg, and Volgograd have used the app.",
           ],
         },
